@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ولا كلمة — لعبة جمعة</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --accent: #f59e0b;
+      --accent-2: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bh-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+    }
+
+    .bh-flag {
+      display: inline-flex;
+      width: 28px;
+      height: 18px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+    }
+
+    .bh-flag .white {
+      width: 30%;
+      background: #ffffff;
+    }
+
+    .bh-flag .red {
+      width: 70%;
+      background: #ce1126;
+      position: relative;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    .player-add {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      font-family: inherit;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-green {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .btn-red {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .players-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .player-chip .remove-btn {
+      padding: 0 4px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cat-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .cat-btn.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .turn-badge {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .timer-box {
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 12px;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .timer-box.low {
+      color: #fca5a5;
+      border-color: var(--danger);
+    }
+
+    .word-box {
+      background: var(--card-2);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      border-radius: 18px;
+      padding: 26px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .word-cat {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .secret-word {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .hint-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scoreboard {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .score-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bh-banner">
+      <span class="bh-flag" aria-hidden="true">
+        <span class="white"></span>
+        <span class="red"></span>
+      </span>
+      <span>صنع في البحرين — ولا كلمة</span>
+    </div>
+
+    <section id="setupScreen" class="card">
+      <h1>ولا كلمة</h1>
+      <p class="subtitle">مثّل الكلمة بدون صوت أو كلام قبل ما يخلص الوقت (30 ثانية)</p>
+
+      <div class="section-title">اللاعبون (من 2 إلى 10 لاعبين)</div>
+      <div class="player-add">
+        <input id="playerInput" type="text" maxlength="16" placeholder="اكتب اسم اللاعب..." />
+        <button id="addPlayerBtn" class="btn-accent" type="button">إضافة</button>
+      </div>
+      <div id="playersList" class="players-list"></div>
+
+      <div class="section-title">اختر الفئة</div>
+      <div id="categoriesBox" class="categories">
+        <button class="cat-btn active" data-cat="all" type="button">منوع (الكل)</button>
+        <button class="cat-btn" data-cat="bahrain" type="button">أجواء البحرين</button>
+        <button class="cat-btn" data-cat="movies" type="button">أفلام ومسلسلات</button>
+        <button class="cat-btn" data-cat="actions" type="button">مواقف وحركات</button>
+      </div>
+
+      <button id="startGameBtn" class="btn-green start-btn" type="button" disabled>ابدأ اللعب</button>
+      <div class="note">أضف لاعبين اثنين على الأقل لبدء الجولة</div>
+    </section>
+
+    <section id="gameScreen" class="card hidden">
+      <div class="game-header">
+        <div id="turnBadge" class="turn-badge">دور: ---</div>
+        <div id="timerBox" class="timer-box">30</div>
+      </div>
+
+      <div class="word-box">
+        <div id="wordCat" class="word-cat">الفئة</div>
+        <div id="secretWord" class="secret-word">---</div>
+        <div id="hintText" class="hint-text">ممنوع الكلام أو إصدار صوت — استخدم الإشارات فقط!</div>
+      </div>
+
+      <div class="actions-row">
+        <button id="correctBtn" class="btn-green" type="button">عرفوها (+1)</button>
+        <button id="skipBtn" class="btn-ghost" type="button">تغيير الكلمة</button>
+      </div>
+
+      <div class="actions-row">
+        <button id="nextTurnBtn" class="btn-accent" type="button">الدور التالي</button>
+        <button id="endGameBtn" class="btn-red" type="button">إنهاء والنتائج</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card hidden">
+      <h1>النتائج النهائية</h1>
+      <p class="subtitle">ترتيب اللاعبين حسب النقاط</p>
+      <div id="scoreboard" class="scoreboard"></div>
+      <div class="actions-row" style="margin-top: 16px;">
+        <button id="playAgainBtn" class="btn-green" type="button">جولة جديدة</button>
+        <button id="resetAllBtn" class="btn-ghost" type="button">تغيير اللاعبين</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WORDS = {
+      bahrain: [
+        { word: "ريوق بحريني", hint: "أكل الصبح" },
+        { word: "سوق المحرق", hint: "سوق قديم وحلوى" },
+        { word: "جسر الملك فهد", hint: "طريق فوق البحر" },
+        { word: "قلعة البحرين", hint: "مكان أثري وتاريخي" },
+        { word: "شاي كرك", hint: "مشروب ساخن بالهيل والحليب" },
+        { word: "مچبوس لحم", hint: "طبخة عيش وبهارات" }
+      ],
+      movies: [
+        { word: "مطاردة بالسيارات", hint: "أكشن وسرعة" },
+        { word: "فيلم رعب في الظلام", hint: "خوف وصوت خفيف" },
+        { word: "كوميديا مواقف", hint: "ضحك وحركات مبالغ فيها" },
+        { word: "بطل خارق يطير", hint: "قوة خارقة" }
+      ],
+      actions: [
+        { word: "السباحة في البحر", hint: "حركة اليدين والرجلين" },
+        { word: "إطفاء حريق", hint: "رش الماء بسرعة" },
+        { word: "طبخ في المطبخ", hint: "تقليب وتذوق" },
+        { word: "الركض للحاق بالباص", hint: "عجلة وتلويح باليد" },
+        { word: "التقاط صورة سيلفي", hint: "رفع الجوال والابتسام" },
+        { word: "شخص نعسان جداً", hint: "تثاؤب وثقل الجفون" }
+      ]
+    };
+
+    const MAX_PLAYERS = 10;
+    const ROUND_SECONDS = 30;
+
+    let players = [];
+    let selectedCategory = "all";
+    let currentTurnIndex = 0;
+    let timeLeft = ROUND_SECONDS;
+    let timerId = null;
+    let usedWords = new Set();
+
+    const playerInput = document.getElementById("playerInput");
+    const addPlayerBtn = document.getElementById("addPlayerBtn");
+    const playersList = document.getElementById("playersList");
+    const categoriesBox = document.getElementById("categoriesBox");
+    const startGameBtn = document.getElementById("startGameBtn");
+
+    const setupScreen = document.getElementById("setupScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const turnBadge = document.getElementById("turnBadge");
+    const timerBox = document.getElementById("timerBox");
+    const wordCat = document.getElementById("wordCat");
+    const secretWord = document.getElementById("secretWord");
+    const hintText = document.getElementById("hintText");
+
+    const correctBtn = document.getElementById("correctBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const nextTurnBtn = document.getElementById("nextTurnBtn");
+    const endGameBtn = document.getElementById("endGameBtn");
+
+    const scoreboard = document.getElementById("scoreboard");
+    const playAgainBtn = document.getElementById("playAgainBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    function renderPlayers() {
+      playersList.innerHTML = "";
+      players.forEach((p, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "player-chip";
+        chip.innerHTML = `
+          <span>${escapeHtml(p.name)}</span>
+          <button class="remove-btn" type="button" aria-label="حذف">×</button>
+        `;
+        chip.querySelector(".remove-btn").addEventListener("click", () => {
+          players.splice(idx, 1);
+          renderPlayers();
+        });
+        playersList.appendChild(chip);
+      });
+
+      addPlayerBtn.disabled = players.length >= MAX_PLAYERS;
+      startGameBtn.disabled = players.length < 2;
+    }
+
+    function addPlayer() {
+      const name = playerInput.value.trim();
+      if (!name) return;
+      if (players.length >= MAX_PLAYERS) return;
+      players.push({ name, score: 0 });
+      playerInput.value = "";
+      renderPlayers();
+      playerInput.focus();
+    }
+
+    addPlayerBtn.addEventListener("click", addPlayer);
+    playerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addPlayer();
+    });
+
+    categoriesBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      categoriesBox.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.dataset.cat;
+    });
+
+    function getPool() {
+      if (selectedCategory === "all") {
+        return Object.entries(WORDS).flatMap(([cat, items]) =>
+          items.map((item) => ({ ...item, cat }))
+        );
+      }
+      return (WORDS[selectedCategory] || []).map((item) => ({
+        ...item,
+        cat: selectedCategory
+      }));
+    }
+
+    function catLabel(cat) {
+      if (cat === "bahrain") return "أجواء البحرين";
+      if (cat === "movies") return "أفلام ومسلسلات";
+      return "مواقف وحركات";
+    }
+
+    function pickWord() {
+      let pool = getPool().filter((item) => !usedWords.has(item.word));
+      if (pool.length === 0) {
+        usedWords.clear();
+        pool = getPool();
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      usedWords.add(chosen.word);
+      wordCat.textContent = `الفئة: ${catLabel(chosen.cat)}`;
+      secretWord.textContent = chosen.word;
+      hintText.textContent = `تلميح سريع: ${chosen.hint}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timeLeft = ROUND_SECONDS;
+      updateTimerUI();
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          advanceTurn();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerBox.textContent = String(Math.max(0, timeLeft));
+      timerBox.classList.toggle("low", timeLeft <= 7);
+    }
+
+    function renderTurn() {
+      const current = players[currentTurnIndex];
+      turnBadge.textContent = `دور: ${current.name} (${current.score} نقطة)`;
+      pickWord();
+      startTimer();
+    }
+
+    function advanceTurn() {
+      currentTurnIndex = (currentTurnIndex + 1) % players.length;
+      renderTurn();
+    }
+
+    startGameBtn.addEventListener("click", () => {
+      if (players.length < 2) return;
+      players.forEach((p) => (p.score = 0));
+      currentTurnIndex = 0;
+      usedWords.clear();
+      setupScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      renderTurn();
+    });
+
+    correctBtn.addEventListener("click", () => {
+      players[currentTurnIndex].score += 1;
+      advanceTurn();
+    });
+
+    skipBtn.addEventListener("click", () => {
+      pickWord();
+    });
+
+    nextTurnBtn.addEventListener("click", () => {
+      advanceTurn();
+    });
+
+    endGameBtn.addEventListener("click", () => {
+      clearInterval(timerId);
+      gameScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      renderScoreboard();
+    });
+
+    function renderScoreboard() {
+      const sorted = [...players].sort((a, b) => b.score - a.score);
+      scoreboard.innerHTML = "";
+      sorted.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "score-item";
+        const medal = idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : idx === 2 ? "🥉 " : "";
+        row.innerHTML = `
+          <span>${medal}${escapeHtml(p.name)}</span>
+          <strong>${p.score} نقطة</strong>
+        `;
+        scoreboard.appendChild(row);
+      });
+    }
+
+    playAgainBtn.addEventListener("click", () => {
+      players.forEach((p) => (p.score = 0));
+      currentTurnIndex = 0;
+      usedWords.clear();
+      resultScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      renderTurn();
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      clearInterval(timerId);
+      resultScreen.classList.add("hidden");
+      setupScreen.classList.remove("hidden");
+      renderPlayers();
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderPlayers();
+  </script>
+</body>
+</html>
